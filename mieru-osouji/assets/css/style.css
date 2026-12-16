@@ -33,6 +33,7 @@
   /* 色の役割（2026-11-19）：白・うすい青＝地、紺＝主役、からし色＝目印（キャンペーン・ボタン・番号・見出しの下線だけ）。
      からし色の面に細い線や小さい文字は乗せない */
   --color-primary-soft: #FBE3A6;   /* 黄色（淡）：フッター直前の「ご相談・お見積り」の面 */
+  --color-sale: #CF432B;           /* キャンペーン価格の数字（トップの料金だけ。2026-12-16） */
   --color-number: #D9A42E;         /* 番号（01〜）：からし色を少し濃くして白地でも読めるように */
   --color-bubble: #BCD4E8;         /* 泡の輪：水色（黄色の輪はシミに見えるため） */
   --color-bubble-dot: #D3E4F1;
@@ -939,134 +940,6 @@ html.js .hero-title.is-intro .hero-accent::after {
 }
 
 /* --------------------------------------------------------------------------
-   7-2. できること（サービスメニュー）
-   PC：ハウスクリーニング（広い）と空室清掃（狭い）を横に並べる。
-   タブレット・スマホ：縦に並べる。対応できる場所はアイコンのタイルで一覧にする
-   -------------------------------------------------------------------------- */
-.service-grid {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: 24px;
-  align-items: stretch;
-}
-
-.service-card {
-  padding: 28px;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-}
-
-.service-card-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.service-card-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--color-accent-dark);
-}
-
-.service-card-icon svg {
-  stroke: #fff !important;
-}
-
-.service-card-head h3 {
-  font-size: 21px;
-  line-height: 1.4;
-  color: var(--color-deep);
-}
-
-.service-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 20px 12px;
-}
-
-.service-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.service-item-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--color-accent-light);
-}
-
-.service-card-icon svg,
-.service-item-icon svg {
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: var(--color-accent-dark);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.service-item-label {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--color-deep);
-  word-break: auto-phrase;
-}
-
-@media (max-width: 900px) {
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .service-card {
-    padding: 24px 18px;
-  }
-
-  .service-card-icon {
-    width: 48px;
-    height: 48px;
-  }
-
-  .service-card-icon svg {
-    width: 26px;
-    height: 26px;
-  }
-
-  .service-items {
-    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    gap: 18px 8px;
-  }
-
-  .service-item-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-  }
-
-  .service-item-label {
-    font-size: 13px;
-  }
-}
-
-/* --------------------------------------------------------------------------
    8. 料金（カードのカルーセル）
    一度に見える枚数は --per-view で決める（PC 4枚 → 3枚 → タブレット 2枚 → スマホ 1枚＋次を少し見せる）。
    横スクロール＋scroll-snap で動くので、左右ボタン（price-carousel.js）がなくてもスワイプで見られる
@@ -1195,6 +1068,91 @@ html.js .hero-title.is-intro .hero-accent::after {
   color: var(--color-text-light);
 }
 
+/* キャンペーン価格のカード：通常価格を打ち消し線で消し、下にキャンペーン価格を大きく出す（2026-12-16） */
+.price-card-normal {
+  margin-top: auto;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-light);
+}
+
+.price-card-normal s {
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: line-through 2px var(--color-sale);
+}
+
+.price-card-price-camp {
+  --price-color: var(--color-sale);
+  margin-top: 4px;
+  color: var(--price-color);
+}
+
+.price-card-label {
+  display: table;
+  margin: 0 auto;
+  padding: 2px 12px;
+  background: var(--price-color);
+  border-radius: var(--radius-btn);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.price-card-price-camp .price-card-num {
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.price-card-price-camp .price-card-tax {
+  display: inline;
+}
+
+/* LINE予約の500円OFFを引いた価格。作りはキャンペーン価格と同じで、色だけLINEの緑 */
+.price-card-price-line {
+  --price-color: #2A7A4B;
+  margin-top: 10px;
+}
+
+/* キャンペーン対象外（空室清掃）。作りは同じで、色は青 */
+.price-card-price-plain {
+  --price-color: var(--color-accent-dark);
+  margin-top: auto;
+}
+
+/* 幅の狭いスマホ：5桁の料金も1行に収める */
+@media (max-width: 374px) {
+  .price-card-price-camp .price-card-num {
+    font-size: 33px;
+  }
+}
+
+/* 写真の左上の「○円おトク」の札 */
+.price-card-off {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  padding: 4px 14px 4px 12px;
+  background: var(--color-primary);
+  border-radius: 0 999px 999px 0;
+  box-shadow: 0 2px 6px rgba(28, 52, 70, 0.2);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-deep);
+}
+
+.price-card-off b {
+  margin-right: 1px;
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
 /* 詳しい料金案内ページへのリンク（右向き矢印つき） */
 .price-card-link {
   display: inline-flex;
@@ -1271,10 +1229,208 @@ html.js .price-carousel-btn {
   right: -22px;
 }
 
-/* カルーセルの下の「料金の一覧を見る」ボタン */
-.price-more {
-  margin-top: 8px;
+/* サービスセクションの一番下の注釈（税込・追加料金） */
+.service-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-light);
+  list-style: none;
+}
+
+.service-note li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.service-note li::before {
+  content: "※";
+}
+
+/* --- 料金の組み合わせ例（カルーセルの下。開くとボタンが並び、選んだ組み合わせの料金が出る。2026-12-15） --- */
+.combo-fold {
+  max-width: 1040px; /* PCではカルーセル（.price-carousel）と同じ幅 */
+  margin: 8px auto 0;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.combo-fold summary {
+  position: relative;
+  padding: 16px 52px 16px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-deep);
   text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.combo-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 開閉の矢印（よくある質問と同じ山形） */
+.combo-fold summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  width: 11px;
+  height: 11px;
+  border-right: 2px solid var(--color-accent-dark);
+  border-bottom: 2px solid var(--color-accent-dark);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.combo-fold[open] summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.combo-body {
+  padding: 4px 20px 20px;
+}
+
+/* 組み合わせを選ぶボタン。JSがないときは押しても何も起きないので出さない */
+.combo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.combo-body:not(.is-ready) .combo-tabs {
+  display: none;
+}
+
+.combo-tab {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-accent-dark);
+  background: #fff;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.combo-tab:hover {
+  background: var(--color-accent-light);
+}
+
+.combo-tab[aria-selected="true"] {
+  color: #fff;
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
+.combo-panel {
+  padding: 16px 20px;
+  text-align: center;
+  background: var(--color-bg-tint);
+  border-radius: 12px;
+}
+
+.combo-panel + .combo-panel {
+  margin-top: 12px;
+}
+
+.combo-name {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-deep);
+}
+
+.combo-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-light);
+}
+
+.combo-formula {
+  margin-right: 2px;
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+.combo-camp {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--color-sale);
+}
+
+.combo-camp .combo-label {
+  color: inherit;
+}
+
+.combo-off {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 12px;
+  background: var(--color-primary);
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  color: var(--color-deep);
+  white-space: nowrap;
+}
+
+.combo-num {
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.combo-normal {
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+.combo-normal s {
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: line-through 2px var(--color-sale);
+}
+
+.combo-normal .combo-label {
+  display: inline;
+  margin-right: 8px;
+}
+
+.combo-note {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 600px) {
+  .combo-body {
+    padding: 4px 14px 16px;
+  }
+
+  .combo-tab {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  /* 計算式は1行使い、金額の途中で改行しないようにする */
+  .combo-formula {
+    display: block;
+    margin-right: 0;
+  }
+
+  .combo-num {
+    font-size: 32px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2356,6 +2512,354 @@ html.js .price-carousel-btn {
   }
 }
 
+/* --- トップだけ：キャンペーンのポップ＋大きいチケット（2026-12-16） --- */
+.camp-pop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 auto 12px;
+}
+
+.camp-pop-sign {
+  position: relative;
+  flex: 0 1 560px;
+  padding: 44px 48px;
+  text-align: center;
+}
+
+.camp-pop-burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-primary);
+  filter: drop-shadow(0 5px 0 var(--color-primary-line));
+}
+
+.camp-pop-text {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--color-deep);
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.camp-pop-small {
+  font-size: 24px;
+}
+
+.camp-pop-main {
+  font-size: 40px;
+  letter-spacing: -0.04em;
+}
+
+.camp-pop-now {
+  flex-basis: 100%;
+  font-size: 46px;
+  letter-spacing: 0.04em;
+}
+
+.camp-cracker {
+  flex: none;
+  width: 78px;
+  height: auto;
+  transform-origin: 50% 90%;
+}
+
+.camp-cracker-left {
+  transform: rotate(24deg);
+}
+
+.camp-cracker-right {
+  transform: rotate(-24deg);
+}
+
+/* ポップのすぐ下：出張料無料（紺の帯）と、割引率（赤の大きい文字） */
+.camp-max {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 10px;
+  margin-bottom: 20px;
+  color: var(--color-sale);
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.camp-max-lead {
+  font-size: 28px;
+  color: var(--color-deep);
+}
+
+.camp-max-off {
+  font-size: 42px;
+}
+
+.camp-max b {
+  margin: 0 2px;
+  font-size: 84px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.camp-free {
+  margin: 16px 0 12px;
+  text-align: center;
+}
+
+.camp-free span {
+  display: inline-block;
+  padding: 6px 22px 8px 36px;
+  background: var(--color-deep);
+  border-radius: var(--radius-btn);
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.coupon-card-big {
+  grid-template-columns: 170px minmax(0, 1fr);
+  margin-bottom: 36px;
+}
+
+.coupon-more {
+  font-size: 30px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+}
+
+.coupon-card-big .coupon-body {
+  padding: 18px 24px 20px;
+  text-align: center;
+}
+
+.coupon-big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 10px;
+  color: var(--color-deep);
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 1行目：LINE予約で割引価格から（狭い画面では「LINE予約で」のあとで改行） */
+.coupon-big-line {
+  flex-basis: 100%;
+  font-size: 24px;
+  white-space: normal;
+}
+
+.coupon-big-line span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.coupon-big-off {
+  font-size: 32px;
+}
+
+.coupon-big-num {
+  font-size: 60px;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 600px) {
+  .camp-pop {
+    gap: 0;
+    margin: 0 -12px 8px;
+  }
+
+  .camp-pop-sign {
+    flex: 0 1 270px;
+    padding: 34px 20px;
+  }
+
+  .camp-pop-small {
+    flex-basis: 100%;
+    font-size: 18px;
+  }
+
+  .camp-pop-main {
+    font-size: 28px;
+  }
+
+  .camp-pop-now {
+    font-size: 32px;
+  }
+
+  .camp-cracker {
+    width: 44px;
+  }
+
+  .camp-max-lead {
+    font-size: 22px;
+  }
+
+  .camp-max-off {
+    font-size: 32px;
+  }
+
+  .camp-max b {
+    font-size: 66px;
+  }
+
+  .camp-free {
+    margin: 12px 0 14px;
+  }
+
+  .camp-free span {
+    padding: 5px 17px 7px 28px;
+    font-size: 24px;
+  }
+
+  .coupon-card-big {
+    grid-template-columns: 1fr;
+  }
+
+  .coupon-more br {
+    display: none;
+  }
+
+  .coupon-more {
+    font-size: 26px;
+    transform: rotate(-4deg);
+  }
+
+  .coupon-card-big .coupon-body {
+    padding: 14px 14px 18px;
+  }
+
+  .coupon-big-line {
+    font-size: 21px;
+  }
+
+  .coupon-card-big .coupon-text {
+    text-align: left;
+  }
+}
+
+/* 動き：cracker.js が .is-armed（出る前）→ .is-fired（鳴った）を付ける。JSが動かないときは最初から見えている */
+.camp-pop.is-armed .camp-pop-sign,
+.camp-pop.is-armed .camp-cracker,
+.camp-max.is-armed,
+.camp-free.is-armed,
+.coupon-card-big.is-armed {
+  opacity: 0;
+}
+
+.camp-pop.is-fired .camp-cracker-left {
+  --tilt: 24deg;
+  animation: cracker-fire 0.75s ease-out backwards;
+}
+
+.camp-pop.is-fired .camp-cracker-right {
+  --tilt: -24deg;
+  animation: cracker-fire 0.75s ease-out backwards;
+}
+
+.camp-pop.is-fired .camp-pop-sign {
+  animation: camp-burst 0.7s 0.3s ease-out backwards;
+}
+
+.camp-max.is-fired,
+.camp-free.is-fired {
+  animation: camp-stamp 0.5s ease-out backwards;
+}
+
+.coupon-card-big.is-fired {
+  animation: ticket-in 0.7s ease-out backwards;
+}
+
+.coupon-card-big.is-fired .coupon-big-off {
+  animation: off-stamp 0.45s 0.5s ease-out backwards;
+}
+
+/* ぐっと縮んで（ひもを引く）→ 0.3秒でパン、と反動 */
+@keyframes cracker-fire {
+  0% { opacity: 0; transform: rotate(var(--tilt)) translateY(30px) scale(0.6); }
+  25% { opacity: 1; transform: rotate(var(--tilt)) scale(1); }
+  38% { opacity: 1; transform: rotate(var(--tilt)) translateY(6px) scale(1.08, 0.82); }
+  48% { opacity: 1; transform: rotate(var(--tilt)) translateY(12px) scale(0.94, 1.2); }
+  70% { opacity: 1; transform: rotate(var(--tilt)) translateY(-4px) scale(1.03, 0.97); }
+  100% { opacity: 1; transform: rotate(var(--tilt)); }
+}
+
+@keyframes camp-burst {
+  0% { opacity: 0; transform: scale(0.1) rotate(-12deg); }
+  35% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  55% { opacity: 1; transform: scale(0.94) rotate(-2deg); }
+  75% { opacity: 1; transform: scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes camp-stamp {
+  0% { opacity: 0; transform: scale(1.7); }
+  45% { opacity: 1; transform: scale(0.94); }
+  70% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes ticket-in {
+  0% { opacity: 0; transform: translateY(-50px) rotate(-7deg) scale(0.8); }
+  50% { opacity: 1; transform: translateY(8px) rotate(2deg) scale(1.03); }
+  75% { opacity: 1; transform: translateY(-3px) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes off-stamp {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* 紙吹雪を描く透明の板（cracker.js が作り、終わったら消す） */
+.cracker-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 動きを減らす設定のとき：飛び出した瞬間の絵（止まったまま。高さは cracker.js が決める） */
+.cracker-still {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camp-pop.is-fired *,
+  .camp-max.is-fired,
+  .camp-free.is-fired,
+  .coupon-card-big.is-fired,
+  .coupon-card-big.is-fired * {
+    animation: none;
+  }
+}
+
 /* ==========================================================================
    20. 動きの追加（2026-11-23。話し相手ネットを参考に、シンプルなまま気持ちよく）
    B. 4つの「みえる」のアイコンが、カードが出たときに1回だけ動く
@@ -2402,8 +2906,8 @@ html.js .feature-list > :nth-child(3).is-visible .feature-icon::after {
   opacity: 0;
   animation: mo-flash 7s 3.9s ease-out infinite both;
 }
-/* 見立て：虫めがねが左右に動いて探す */
-html.js .feature-list > :nth-child(4).is-visible .feature-icon svg { animation-name: mo-search; }
+/* 笑顔：にっこり顔がうれしそうに跳ねる（料金と同じ動き。2026-12-15 見立て→笑顔） */
+html.js .feature-list > :nth-child(4).is-visible .feature-icon svg { animation-name: mo-hop; }
 
 /* 動くのは7秒のうち最初の1秒ほどだけ。あとは止まっている（うるさくならないように） */
 @keyframes mo-hop {
@@ -2429,13 +2933,6 @@ html.js .feature-list > :nth-child(4).is-visible .feature-icon svg { animation-n
   0%, 4% { opacity: 0; }
   6% { opacity: 0.85; }
   14%, 100% { opacity: 0; }
-}
-
-@keyframes mo-search {
-  0%, 18%, 100% { transform: translate(0, 0); }
-  4% { transform: translate(-5px, -2px) rotate(-8deg); }
-  9% { transform: translate(5px, 1px) rotate(8deg); }
-  14% { transform: translate(0, 0) scale(1.12); }
 }
 
 /* --- C. 作業の流れ：番号がぽんと出て、点線が引かれる（01→06 の順） --- */
@@ -2576,8 +3073,7 @@ html.js .flow-list .flow-item:nth-child(5)::before { transition-delay: 1.95s; }
 /* --- F. カーソルを当てると少し浮く（PC だけ） --- */
 @media (hover: hover) {
   .price-card,
-  .feature-card,
-  .service-item-icon {
+  .feature-card {
     transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
 
@@ -2585,11 +3081,6 @@ html.js .flow-list .flow-item:nth-child(5)::before { transition-delay: 1.95s; }
   .feature-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-card-hover);
-  }
-
-  .service-item:hover .service-item-icon {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(28, 52, 70, 0.12);
   }
 }
 
