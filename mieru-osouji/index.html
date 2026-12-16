@@ -66,7 +66,7 @@
   <!-- 丸ゴシック（ヒーロー見出しと「4つのみえる」「作業の流れ」の番号用）。text= で使う文字だけ読み込んで軽くしている。
        見出しの文言を変えたら、ここの text= も同じ文字にそろえること（ない文字だけ別の書体になる） -->
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。style.css を変えたら日付などに書き換える -->
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261216g">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261216h">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -727,6 +727,22 @@
   <!-- 上にもどるボタン（motion.js が少しスクロールしたら出す。2026-11-23） -->
   <a href="#" class="to-top" aria-label="ページの先頭へもどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
 
+  <!-- 右下に追従する連絡先（アイ君の吹き出し。2026-12-16）。スマホは下の固定バーがあるので出さない。
+       出し入れと開閉は contact-float.js。電話番号・受付時間を変えたら「お問い合わせ」もそろえる -->
+  <aside class="contact-float" data-contact-float aria-label="ご相談の連絡先">
+    <div class="cf-panel" id="cf-panel" hidden>
+      <button type="button" class="cf-close" aria-label="連絡先を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <p class="cf-lead">お気軽にご相談ください！</p>
+      <a class="cf-tel" href="tel:08029685824">080-2968-5824</a>
+      <p class="cf-hours">受付 9:00〜19:00</p>
+      <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small cf-line">LINEで相談（24時間）</a>
+    </div>
+    <button type="button" class="cf-toggle" aria-controls="cf-panel" aria-expanded="false">
+      <span class="cf-mini">ご相談はこちら<b>080-2968-5824</b></span>
+      <img src="/mieru-osouji/assets/images/ai/ai_basic_niko.webp" alt="" width="400" height="400">
+    </button>
+  </aside>
+
   <!-- スマホ用 固定CTAバー -->
   <div class="cta-bar">
     <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談</a>
@@ -741,6 +757,7 @@
   <script src="/mieru-osouji/assets/js/combo.js" defer></script>
   <script src="/mieru-osouji/assets/js/bubbles.js?v=20261105b" defer></script>
   <script src="/mieru-osouji/assets/js/motion.js?v=20261123a" defer></script>
+  <script src="/mieru-osouji/assets/js/contact-float.js" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
 </body>
 </html>
