@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261218a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -124,18 +124,19 @@
             <p>そうすることで外からは見えないホコリや汚れを落とすことができ、エアコンの長持ち、病気リスクの軽減をすることができるとされています。</p>
             <p>みえる！おそうじではエアコンを分解して内部まで洗浄したあと、作業前後のエアコンの状態をお見せして説明させていただきます。</p>
           </div>
-          <!-- エアコンの中のつくり。写真の上に部品名の札を重ねる（札の位置は写真に合わせて --x / --y を調整する）
-               TODO 画像：本体カバーを外したエアコンの写真（横長 4:3） -->
+          <!-- エアコンの中のつくり。分解図のイラストの上に部品名の札を重ねる（札の位置はイラストに合わせて --x / --y を調整する）
+               2026-12-18 ユーザーが用意した分解図（aircon-structure）に差し替え。札の左端の点が各部品の端を指す -->
           <figure class="ac-parts fade-in">
-            <div class="ph ph-4x3">
-              <!-- 2026-12-09 撮影分（aircon-5902-parts）は外した部品を並べた写真で、札の位置と合わないので入れていない -->
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：本体カバーを外したエアコン</span>
-              <span class="ac-pin" style="--x: 8%; --y: 12%;">本体カバー</span>
-              <span class="ac-pin" style="--x: 56%; --y: 26%;">フィルター</span>
-              <span class="ac-pin ac-pin-unit" style="--x: 58%; --y: 44%;">お掃除ユニット</span>
-              <span class="ac-pin" style="--x: 10%; --y: 48%;">熱交換器</span>
-              <span class="ac-pin" style="--x: 52%; --y: 66%;">送風ファン</span>
-              <span class="ac-pin" style="--x: 14%; --y: 84%;">ドレンパン</span>
+            <div class="ph ph-3x2 ac-parts-illust">
+              <img src="/mieru-osouji/assets/images/photos/aircon-structure.webp" alt="壁掛けエアコンの分解図。前面パネル、フィルター、お掃除ユニット、熱交換器、送風ファン、ドレンパン、本体カバーの順に重なっている" width="1536" height="1024" loading="lazy">
+              <span class="ac-pin" style="--x: 43%; --y: 5%;">前面パネル</span>
+              <span class="ac-pin" style="--x: 53%; --y: 15%;">フィルター</span>
+              <span class="ac-pin ac-pin-unit" style="--x: 59%; --y: 27%;">お掃除ユニット</span>
+              <span class="ac-pin" style="--x: 69%; --y: 37%;">熱交換器</span>
+              <span class="ac-pin" style="--x: 73%; --y: 50%;">送風ファン</span>
+              <span class="ac-pin" style="--x: 6%; --y: 65%;">ドレンパン</span>
+              <span class="ac-pin" style="--x: 4%; --y: 75%;">本体カバー</span>
+              <span class="ac-pin" style="--x: 3%; --y: 86%;">ルーバー</span>
             </div>
             <!-- 手前から奥への順番。フィルターまではご自身で、それより奥は分解洗浄で洗う。お掃除ユニットは機能付きのみ（点線） -->
             <ol class="ac-layers" aria-label="前面パネルを開いたときの部品の順番（手前から奥へ）">
@@ -203,21 +204,21 @@
         <!-- お掃除機能なし／付きのちがい（料金カードの注記「分からないときはこちらで確認」はここに移した） -->
         <div class="ac-types fade-in" id="types">
           <h3 class="ac-types-title">「お掃除機能付き」でも、中は汚れます</h3>
-          <p class="ac-types-lead">お掃除機能は、フィルターのホコリを自動で取る機能です。熱交換器や送風ファンの汚れは取れません。</p>
+          <p class="ac-types-lead">お掃除機能があってもなくても、フィルターの奥にある熱交換器には、ホコリや汚れがたまっていきます。</p>
           <div class="ac-types-grid">
             <div class="ac-type">
               <div class="ph ph-4x3">
-                <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：前面パネルを開けたところ（機能なし）</span>
+                <img src="/mieru-osouji/assets/images/photos/aircon-type-basic-inside.webp" alt="フィルターを外したお掃除機能なしのエアコン。奥の熱交換器がホコリで黒ずんでいる" width="1600" height="1200" loading="lazy">
               </div>
               <p class="ac-type-name">お掃除機能なし</p>
-              <p class="ac-type-point">パネルを開けると、すぐにフィルターが見えます</p>
+              <p class="ac-type-point">フィルターを外すと、奥の熱交換器がホコリで黒ずんでいます</p>
             </div>
             <div class="ac-type">
               <div class="ph ph-4x3">
-                <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：前面パネルを開けたところ（機能付き）</span>
+                <img src="/mieru-osouji/assets/images/photos/aircon-type-auto-inside.webp" alt="前面パネルを外したお掃除機能付きのエアコン。熱交換器とブラシにホコリがびっしり付いている" width="1600" height="1200" loading="lazy">
               </div>
               <p class="ac-type-name ac-type-name-auto">お掃除機能付き</p>
-              <p class="ac-type-point">フィルターの手前に、ブラシや小さな箱（ダストボックス）がついています</p>
+              <p class="ac-type-point">お掃除機能が取るのはフィルターのホコリだけ。奥の熱交換器はホコリだらけで、清掃をせず放置すると写真のように汚れてしまいます。</p>
             </div>
           </div>
           <p class="ac-types-note">お掃除機能付きは部品が多く、分解と組み立てに専門的な技術が必要なため、料金が高くなります。<br class="br-pc">どちらか分からないときは、LINEで写真を送っていただければ、こちらで確認します。</p>
@@ -225,7 +226,7 @@
       </div>
     </section>
 
-    <!-- 料金（タブ：壁掛け／天吊り／天井埋め込み／業務用）
+    <!-- 料金（タブ：壁掛け／天井埋め込み）
          TODO サービス詳細の拡充（内容が用意できたら追加する）：ビフォーアフター写真・サービスごとのよくある質問 -->
     <section class="section" id="price" data-ga-section="price_detail">
       <div class="container container-narrow">
@@ -254,11 +255,10 @@
         <!-- キャンペーンの対象はこのサイト・LINE・お電話からのご依頼（マッチングサイト経由は通常価格）。
              ページにはバナーの文だけを書く（2026-11-19 ユーザー指示） -->
 
-        <!-- タブ。JS が動かないときは4つのパネルを縦に全部表示する -->
+        <!-- タブ。JS が動かないときはパネルを縦に全部表示する -->
         <div class="ac-tabs fade-in" data-tabs>
           <div class="ac-tablist" role="tablist" aria-label="エアコンの種類">
             <button type="button" role="tab" id="tab-wall" aria-controls="panel-wall" aria-selected="true"><svg aria-hidden="true"><use href="#i-aircon"/></svg>壁掛け</button>
-            <button type="button" role="tab" id="tab-hang" aria-controls="panel-hang" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-ac-hang"/></svg>天吊り</button>
             <button type="button" role="tab" id="tab-ceiling" aria-controls="panel-ceiling" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-ac-ceiling"/></svg>天井埋め込み</button>
           </div>
 
@@ -266,9 +266,8 @@
           <div class="ac-panel" role="tabpanel" id="panel-wall" aria-labelledby="tab-wall">
             <div class="ac-price-grid">
               <div class="ac-price-card">
-                <!-- TODO 画像：お掃除機能なしの壁掛けエアコン（正面） -->
                 <div class="ph ph-3x2">
-                  <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：お掃除機能なし</span>
+                  <img src="/mieru-osouji/assets/images/photos/aircon-wall-basic.webp" alt="お掃除機能なしの壁掛けエアコン" width="1600" height="1200" loading="lazy">
                 </div>
                 <div class="ac-price-body">
                   <p class="ac-price-name">お掃除機能なし</p>
@@ -279,9 +278,8 @@
                 </div>
               </div>
               <div class="ac-price-card">
-                <!-- TODO 画像：お掃除機能付きの壁掛けエアコン（正面） -->
                 <div class="ph ph-3x2">
-                  <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：お掃除機能付き</span>
+                  <img src="/mieru-osouji/assets/images/photos/aircon-wall-auto.webp" alt="前面パネルを開けたお掃除機能付きのエアコン。フィルターの手前にダストボックスがついている" width="1600" height="1200" loading="lazy">
                 </div>
                 <div class="ac-price-body">
                   <p class="ac-price-name ac-price-name-auto">お掃除機能付き</p>
@@ -294,30 +292,14 @@
             </div>
           </div>
 
-          <!-- 天吊りタイプ（料金は天井埋め込み4方向と同じ。2026-11-19 決定） -->
-          <div class="ac-panel" role="tabpanel" id="panel-hang" aria-labelledby="tab-hang">
-            <div class="ac-price-card ac-price-card-wide">
-              <!-- TODO 画像：天吊りエアコン -->
-              <div class="ph ph-3x2">
-                <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：天吊りエアコン</span>
-              </div>
-              <div class="ac-price-body">
-                <p class="ac-price-name">天吊りエアコン</p>
-                <p class="ac-price-sub">天井から吊り下げるタイプです。主にお店や事務所の業務用エアコンで使われています。</p>
-                <dl class="price-rows">
-                  <div class="price-row"><dt>1台</dt><dd><span class="price-now">28,000<small>円</small></span> <span class="price-was">通常 <s>30,000円</s></span></dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
+          <!-- 天吊りタイプ（28,000円・通常30,000円）は 2026-12-18 ユーザー指示でいったん削除。戻すときは git 履歴から -->
 
           <!-- 天井埋め込みタイプ
                料金は2026-11-19 決定：1・2方向 18,000円（通常20,000円）、4方向 28,000円（通常30,000円）、お掃除機能付きは＋3,000円（キャンペーン対象外の加算） -->
           <div class="ac-panel" role="tabpanel" id="panel-ceiling" aria-labelledby="tab-ceiling">
             <div class="ac-price-card ac-price-card-wide">
-              <!-- TODO 画像：天井埋め込みエアコン -->
               <div class="ph ph-3x2">
-                <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：天井埋め込みエアコン</span>
+                <img src="/mieru-osouji/assets/images/photos/aircon-ceiling.webp" alt="天井に取り付けられたエアコン" width="1600" height="1200" loading="lazy">
               </div>
               <div class="ac-price-body">
                 <p class="ac-price-name">天井埋め込みエアコン</p>
@@ -363,16 +345,13 @@
     </section>
 
     <!-- オプション（キャンペーン対象外・通常価格のまま）。r-cleaning.com のオプション欄を参考に、写真つきのカードにする
-         TODO 画像：各オプションの写真（説明文は2026-11-18にユーザー確認済み） -->
+         2026-12-18 写真ができるまで写真枠（.opt-ph）を外し、文字だけのカード（.opt-card-text）にした。写真ができたら git 履歴から枠を戻す -->
     <section class="section section-green" id="options" data-ga-section="options">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">OPTION</p>
         <h2 class="section-title wipe">オプション</h2>
         <ul class="opt-cards stagger">
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：室外機</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>室外機洗浄</h3>
@@ -380,10 +359,7 @@
               <p class="opt-text">外に置いてある室外機のフィンやファンにたまったホコリ・汚れを洗います。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ドレンホースの洗浄</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>ドレンホース洗浄</h3>
@@ -391,10 +367,7 @@
               <p class="opt-text">エアコンの水を外へ流すホースの詰まりを取り除き、洗浄します。水漏れや異臭が改善され、予防になります。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：防虫キャップ</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>防虫キャップ取付け</h3>
@@ -402,10 +375,7 @@
               <p class="opt-text">ドレンホースの先に虫やホコリが外から入りこむのを防ぐ専用キャップを取り付けます。室内と室外の気圧の差で生じる「ポコポコ」という異音も軽減可能です。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：抗菌コートの吹き付け</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>防カビ・抗菌コート</h3>

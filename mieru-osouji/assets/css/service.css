@@ -2533,3 +2533,14 @@ html:not(.js) .price-jump {
 .policy li ul {
   list-style: disc;
 }
+
+/* オプションのカード：写真がまだないときは文字だけで横いっぱいに使う（2026-12-18） */
+.opt-card.opt-card-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* エアコンの分解図（白い背景のイラスト）。写真の仮置きの模様を消して、白地に細い線で囲む（2026-12-18） */
+.ac-parts-illust {
+  background: #fff;
+  border: 1px solid var(--color-border);
+}

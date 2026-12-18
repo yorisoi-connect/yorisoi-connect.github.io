@@ -899,3 +899,15 @@ html.js .tips-status { display: block; }
 .tips-empty .ai-bubble::after {
   border-right-color: #fff;
 }
+
+/* 写真のかわりにアイ君の絵を置くとき（透明の背景なので、淡い色の上に全身を収める） */
+.ph-chara {
+  background: linear-gradient(160deg, #eef6fb 0%, #dcecf6 100%);
+}
+
+.ph-chara > img {
+  inset: 8% 0 0;
+  height: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+}

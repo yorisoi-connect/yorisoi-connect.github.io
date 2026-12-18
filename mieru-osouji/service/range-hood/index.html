@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261218a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -119,16 +119,10 @@
             <p>油がたまると吸い込む力が弱くなり、においや煙がキッチンにこもりやすくなります。</p>
             <p>みえる！おそうじでは、フィルターやファンを外してつけ置きで油を落とし、作業の前後でレンジフードの状態をお見せしてご説明します。</p>
           </div>
-          <!-- レンジフードのつくり。写真の上に部品名の札を重ねる
-               TODO 画像：フィルターと整流板を外したレンジフードの写真（横長 4:3） -->
+          <!-- レンジフードの写真。2026-12-18 ユーザー指示で写真に差し替え、部品名の札（フードの外側・シロッコファン・フードの内側・フィルター・整流板）は外した -->
           <figure class="ac-parts fade-in">
             <div class="ph ph-4x3">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：部品を外したレンジフード</span>
-              <span class="ac-pin" style="--x: 8%; --y: 12%;">フードの外側</span>
-              <span class="ac-pin" style="--x: 58%; --y: 22%;">シロッコファン</span>
-              <span class="ac-pin" style="--x: 10%; --y: 46%;">フードの内側</span>
-              <span class="ac-pin" style="--x: 56%; --y: 62%;">フィルター</span>
-              <span class="ac-pin" style="--x: 14%; --y: 82%;">整流板</span>
+              <img src="/mieru-osouji/assets/images/photos/range-hood-hero.webp" alt="キッチンのコンロの上に付いたレンジフード" width="1600" height="1200">
             </div>
           </figure>
         </div>
@@ -144,7 +138,7 @@
         <div class="myth-list">
           <article class="myth fade-in">
             <div class="ph ph-4x3 myth-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：油で詰まったレンジフードのフィルター</span>
+              <img src="/mieru-osouji/assets/images/photos/range-hood-filter-oily.webp" alt="油を吸って茶色く染まったレンジフードのフィルター" width="1600" height="1200" loading="lazy">
             </div>
             <div class="myth-body">
               <p class="myth-say">レンジフードにはフィルターを貼っているから大丈夫</p>
@@ -168,7 +162,7 @@
       </div>
     </section>
 
-    <!-- 料金（タブ：レンジフード（シロッコファン）／プロペラ換気扇） -->
+    <!-- 料金（レンジフードのみ。プロペラ換気扇は 2026-12-18 ユーザー指示で同じ料金にしてタブを削除。元は 9,000円・通常11,000円。戻すときは git 履歴から） -->
     <section class="section" id="price" data-ga-section="price_detail">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">PRICE</p>
@@ -197,13 +191,8 @@
              ページにはバナーの文だけを書く（2026-11-19 ユーザー指示） -->
 
         <div class="ac-tabs fade-in" data-tabs>
-          <div class="ac-tablist kc-tablist" role="tablist" aria-label="換気扇の種類">
-            <button type="button" role="tab" id="tab-hood" aria-controls="panel-hood" aria-selected="true"><svg aria-hidden="true"><use href="#i-k-hood"/></svg>レンジフード<small>シロッコファン</small></button>
-            <button type="button" role="tab" id="tab-propeller" aria-controls="panel-propeller" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-r-propeller"/></svg>プロペラ換気扇<small>壁に付いた羽根の換気扇</small></button>
-          </div>
-
           <!-- レンジフード（シロッコファン）：料金は2026-11-20 決定。お掃除機能付き＋5,000円、アイランド型＋1,500円 -->
-          <div class="ac-panel" role="tabpanel" id="panel-hood" aria-labelledby="tab-hood">
+          <div class="ac-panel" id="panel-hood">
             <div class="ac-price-card ac-price-card-wide">
               <!-- TODO 画像：レンジフード（シロッコファン）の写真 -->
               <div class="ph ph-3x2">
@@ -211,29 +200,11 @@
               </div>
               <div class="ac-price-body">
                 <p class="ac-price-name">レンジフード（シロッコファン）</p>
-                <p class="ac-price-sub">フードの中に、筒の形をしたファンが入っているタイプです。今の住宅でいちばん多い形です。</p>
+                <p class="ac-price-sub">フードの中に、筒の形をしたファンが入っているタイプです。今の住宅でいちばん多い形です。壁に付いたプロペラ換気扇も、同じ料金で承ります。</p>
                 <dl class="price-rows">
                   <div class="price-row"><dt>1台</dt><dd><span class="price-now">12,000<small>円</small></span> <span class="price-was">通常 <s>14,000円</s></span></dd></div>
                   <div class="price-row"><dt>お掃除機能付きの場合</dt><dd><span class="price-now">＋5,000<small>円</small></span></dd></div>
                   <div class="price-row"><dt>アイランド型の場合</dt><dd><span class="price-now">＋1,500<small>円</small></span></dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
-
-          <!-- プロペラ換気扇
-               料金：9,000円（通常11,000円）2026-11-20 決定 -->
-          <div class="ac-panel" role="tabpanel" id="panel-propeller" aria-labelledby="tab-propeller">
-            <div class="ac-price-card ac-price-card-wide">
-              <!-- TODO 画像：プロペラ換気扇の写真 -->
-              <div class="ph ph-3x2">
-                <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：プロペラ換気扇</span>
-              </div>
-              <div class="ac-price-body">
-                <p class="ac-price-name">プロペラ換気扇</p>
-                <p class="ac-price-sub">壁に付いた、羽根が回るタイプの換気扇です。少し前の住宅に多い形です。</p>
-                <dl class="price-rows">
-                  <div class="price-row"><dt>1台</dt><dd><span class="price-now">9,000<small>円</small></span> <span class="price-was">通常 <s>11,000円</s></span></dd></div>
                 </dl>
               </div>
             </div>
@@ -256,16 +227,13 @@
     </section>
 
     <!-- オプション（キャンペーン対象外・通常価格のまま）。防汚コートは他社（コープのおそうじ 3,300円）より安く、500円刻みで2,500円
-         TODO 画像：防汚コートの吹き付け -->
+         2026-12-18 ユーザー指示で写真枠（.opt-ph）を外し、文字だけのカード（.opt-card-text）にした。写真ができたら git 履歴から枠を戻す -->
     <section class="section section-green" id="options" data-ga-section="options">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">OPTION</p>
         <h2 class="section-title wipe">オプション</h2>
         <ul class="opt-cards opt-cards-single stagger">
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：防汚コートの仕上げ</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>防汚コート</h3>

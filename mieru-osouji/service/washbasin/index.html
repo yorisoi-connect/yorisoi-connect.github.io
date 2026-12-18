@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261218a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -119,17 +119,10 @@
             <p>みえる！おそうじでは汚れの種類と素材に合わせて洗剤と道具を使い分けて、照明、鏡、洗面ボウル、蛇口、排水口、収納の扉まで、洗面台をまるごときれいにします。</p>
             <p>また、作業の前後で洗面台の状態をお見せして、どこがどうきれいになったかをご説明します。</p>
           </div>
-          <!-- お掃除する場所。写真の上に場所の札を重ねる
-               TODO 画像：洗面台全体の写真（横長 4:3） -->
+          <!-- 洗面台の写真（washbasin-hero）。2026-12-19 写真に合わない場所の札（照明／鏡／蛇口／洗面ボウル／排水口／収納の扉）を外した。戻すときは git 履歴から -->
           <figure class="ac-parts fade-in">
             <div class="ph ph-4x3">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：洗面台全体</span>
-              <span class="ac-pin" style="--x: 36%; --y: 6%;">照明</span>
-              <span class="ac-pin" style="--x: 60%; --y: 26%;">鏡</span>
-              <span class="ac-pin" style="--x: 8%; --y: 50%;">蛇口</span>
-              <span class="ac-pin" style="--x: 56%; --y: 54%;">洗面ボウル</span>
-              <span class="ac-pin" style="--x: 30%; --y: 66%;">排水口</span>
-              <span class="ac-pin" style="--x: 40%; --y: 86%;">収納の扉</span>
+              <img src="/mieru-osouji/assets/images/photos/washbasin-hero.webp" alt="壁付けの洗面ボウルと蛇口" width="1600" height="1200">
             </div>
           </figure>
         </div>
@@ -138,7 +131,7 @@
 
     <!-- 訴求：年に1回のリセット（2026-11-20 ユーザー決定）。洗面台は自分で掃除できない場所がないので「ちょっと待って」はやめ、
          「年1回の目安」と「たまってしまった人」の両方に向ける。水アカが重なる図 → こうなっていたら、のカード3枚
-         TODO 画像：蛇口の根元の白いかたまり、白い点々が残った鏡、排水口まわりの黒ずみ -->
+         写真：washbasin-faucet-base／bath-mirror-scale（浴室と共用）／washbasin-drain-dark（2026-12-19） -->
     <section class="section section-green" id="check" data-ga-section="check">
       <div class="container">
         <p class="section-eyebrow fade-in">CHECK</p>
@@ -171,15 +164,15 @@
         <h3 class="reset-title fade-in">こうなっていたら、リセットのタイミングです</h3>
         <ul class="reset-signs stagger">
           <li class="rise">
-            <div class="ph ph-4x3"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：蛇口の根元の白いかたまり</span></div>
+            <div class="ph ph-4x3"><img src="/mieru-osouji/assets/images/photos/washbasin-faucet-base.webp" alt="根元のまわりに白い水アカが付いた蛇口" width="1200" height="1600" loading="lazy" style="object-position: center 62%;"></div>
             <p>蛇口の根元に、白いかたまりがある</p>
           </li>
           <li class="rise">
-            <div class="ph ph-4x3"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：白い点々が残った鏡</span></div>
+            <div class="ph ph-4x3"><img src="/mieru-osouji/assets/images/photos/bath-mirror-scale.webp" alt="白い点々がびっしり残った鏡" width="1200" height="1600" loading="lazy" style="object-position: center 35%;"></div>
             <p>鏡の白い点々が、ふいても消えない</p>
           </li>
           <li class="rise">
-            <div class="ph ph-4x3"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：排水口まわりの黒ずみ</span></div>
+            <div class="ph ph-4x3"><img src="/mieru-osouji/assets/images/photos/washbasin-drain-dark.webp" alt="まわりが黒ずんだ洗面ボウルの排水口" width="1200" height="1600" loading="lazy" style="object-position: center 72%;"></div>
             <p>排水口のまわりが黒ずんでいる</p>
           </li>
         </ul>
@@ -248,16 +241,13 @@
     </section>
 
     <!-- オプション（キャンペーン対象外・通常価格のまま。500円刻み。料金は浴室・レンジフードとそろえた。2026-11-20）
-         TODO 画像：各オプションの写真 -->
+         2026-12-19 ユーザー指示で写真枠（.opt-ph）を外し、文字だけのカード（.opt-card-text）にした。写真ができたら git 履歴から枠を戻す -->
     <section class="section section-green" id="options" data-ga-section="options">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">OPTION</p>
         <h2 class="section-title wipe">オプション</h2>
         <ul class="opt-cards stagger">
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：鏡のウロコ取り</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>鏡のウロコ取り</h3>
@@ -265,10 +255,7 @@
               <p class="opt-text">鏡にこびりついた白いウロコ（水アカ）を、専用の洗剤と研磨剤で落とします。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：収納の中</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>収納の中</h3>
@@ -276,10 +263,7 @@
               <p class="opt-text">洗面台の下や鏡の裏の収納の中を、ふき上げます。中の物は、あらかじめ出しておいてください。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：洗面所の換気扇</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>洗面所の換気扇</h3>
@@ -287,10 +271,7 @@
               <p class="opt-text">換気扇のカバーと羽根を外して、ホコリや汚れを洗い落とします。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：洗面ボウルの防汚コート</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>洗面ボウルの防汚コート</h3>

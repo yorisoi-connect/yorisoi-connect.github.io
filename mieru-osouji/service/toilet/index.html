@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261218a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -122,18 +122,10 @@
             <p>汚れの種類と素材に合わせた洗剤と道具で、便器のふちの裏から床・壁まで、トイレをまるごときれいにしたうえで、作業のビフォーアフターをお見せいたします。</p>
             <p class="fn-note">※1 便座を外せる機種のみ</p>
           </div>
-          <!-- お掃除する場所。写真の上に場所の札を重ねる
-               TODO 画像：トイレ全体の写真（横長 4:3） -->
+          <!-- トイレの写真（toilet-hero。縦長を4:3で切り抜き）。2026-12-19 写真に合わない場所の札（天井・照明／換気扇／タンク・手洗い／壁・扉／便座・ノズル／便器／床）を外した。戻すときは git 履歴から -->
           <figure class="ac-parts fade-in">
             <div class="ph ph-4x3">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：トイレ全体</span>
-              <span class="ac-pin" style="--x: 8%; --y: 6%;">天井・照明</span>
-              <span class="ac-pin" style="--x: 62%; --y: 6%;">換気扇</span>
-              <span class="ac-pin" style="--x: 56%; --y: 28%;">タンク・手洗い</span>
-              <span class="ac-pin" style="--x: 8%; --y: 44%;">壁・扉</span>
-              <span class="ac-pin" style="--x: 58%; --y: 52%;">便座・ノズル</span>
-              <span class="ac-pin" style="--x: 30%; --y: 66%;">便器</span>
-              <span class="ac-pin" style="--x: 40%; --y: 86%;">床</span>
+              <img src="/mieru-osouji/assets/images/photos/toilet-hero.webp" alt="ふたを開けたタンクレストイレ" width="1200" height="1600" style="object-position: center 60%;">
             </div>
           </figure>
         </div>
@@ -142,7 +134,7 @@
 
     <!-- 訴求：思い込み → ちょっと待って → 理由（2026-11-21 書き直し。毎日ブラシでこする人には尿石はほぼつかないので、尿石の話は使わない。
          ①温水洗浄便座の下のすき間（外さないと届かない）②あまり使わないトイレの黒い輪）
-         TODO 画像：外した温水洗浄便座の下のすき間、水たまりの境目の黒い輪 -->
+         写真：toilet-seat-gap（便座と便器のあいだ）、toilet-ring（黒い輪）2026-12-19 -->
     <section class="section section-green" id="check" data-ga-section="check">
       <div class="container">
         <p class="section-eyebrow fade-in">CHECK</p>
@@ -150,7 +142,7 @@
         <div class="myth-list">
           <article class="myth fade-in">
             <div class="ph ph-4x3 myth-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：外した温水洗浄便座の下のすき間</span>
+              <img src="/mieru-osouji/assets/images/photos/toilet-seat-gap.webp" alt="温水洗浄便座と便器のあいだに付いた汚れ" width="1600" height="1200" loading="lazy">
             </div>
             <div class="myth-body">
               <p class="myth-say">毎日掃除しているのに、なんとなくにおう</p>
@@ -161,7 +153,7 @@
           </article>
           <article class="myth fade-in">
             <div class="ph ph-4x3 myth-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：水たまりの境目の黒い輪</span>
+              <img src="/mieru-osouji/assets/images/photos/toilet-ring.webp" alt="水たまりの境目に黒い輪ができた便器とノズル" width="1448" height="1086" loading="lazy">
             </div>
             <div class="myth-body">
               <p class="myth-say">2階のトイレはあまり使わないから、汚れていない</p>
@@ -232,16 +224,13 @@
     </section>
 
     <!-- オプション（キャンペーン対象外・通常価格のまま。500円刻み。料金は浴室・洗面台とそろえた。2026-11-21）
-         TODO 画像：各オプションの写真 -->
+         2026-12-19 ユーザー指示で写真枠（.opt-ph）を外し、文字だけのカード（.opt-card-text）にした。写真ができたら git 履歴から枠を戻す -->
     <section class="section section-green" id="options" data-ga-section="options">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">OPTION</p>
         <h2 class="section-title wipe">オプション</h2>
         <ul class="opt-cards stagger">
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：タンクの中</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>タンクの中</h3>
@@ -249,10 +238,7 @@
               <p class="opt-text">手洗いつきのタンクのふたを外して、中の黒ずみや水アカを落とします。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：換気扇の分解</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>換気扇の分解洗浄</h3>
@@ -260,10 +246,7 @@
               <p class="opt-text">換気扇のカバーと羽根を外して、ホコリや汚れを洗い落とします。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：便器の防汚コート</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>便器の防汚コート</h3>
@@ -271,10 +254,7 @@
               <p class="opt-text">洗い終わった便器に専用のコート剤を塗って、汚れがつきにくい状態にします。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：収納の中</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>収納の中</h3>

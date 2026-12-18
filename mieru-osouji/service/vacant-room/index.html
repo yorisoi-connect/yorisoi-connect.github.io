@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261218a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -191,16 +191,14 @@
       </div>
     </section>
 
-    <!-- オプション（各サービスのキャンペーン価格で受ける。空室清掃といっしょでもキャンペーン価格。2026-11-22 ユーザー決定） -->
+    <!-- オプション（各サービスのキャンペーン価格で受ける。空室清掃といっしょでもキャンペーン価格。2026-11-22 ユーザー決定）
+         2026-12-19 ユーザー指示で写真枠（.opt-ph）を全部外し、文字だけのカード（.opt-card-text）にした。入れていた写真：aircon-5902-parts.webp。戻すときは git 履歴から -->
     <section class="section section-green" id="options" data-ga-section="options">
       <div class="container container-narrow">
         <p class="section-eyebrow fade-in">OPTION</p>
         <h2 class="section-title wipe">オプション</h2>
         <ul class="opt-cards stagger">
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <img src="/mieru-osouji/assets/images/photos/aircon-5902-parts.webp" alt="分解したエアコン" width="1600" height="1200" loading="lazy">
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>エアコンの分解洗浄</h3>
@@ -209,10 +207,7 @@
               <p class="opt-text">エアコンを分解して、内部まで高圧洗浄します（お掃除機能なしの壁掛け1台目の料金）。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：食洗機の中</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>食洗機の中</h3>
@@ -220,10 +215,7 @@
               <p class="opt-text">カゴやフィルターを外して、庫内の水アカや油汚れを落とします（空室清掃のときの料金です）。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：浴室のエプロン内部</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>浴室のエプロン内部</h3>
@@ -232,10 +224,7 @@
               <p class="opt-text">浴槽の前のカバーを外して、中の汚れを洗い流します。</p>
             </div>
           </li>
-          <li class="opt-card rise">
-            <div class="ph ph-1x1 opt-ph">
-              <span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：床のワックスがけ</span>
-            </div>
+          <li class="opt-card opt-card-text rise">
             <div class="opt-body">
               <p class="opt-tag">オプション</p>
               <h3>床のワックスがけ</h3>
