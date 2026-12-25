@@ -5,11 +5,8 @@
   <!--
     ======================================================================
     プレースホルダー一覧（公開前にすべて置き換える。文字列で全体検索すること）
-      [CAMPAIGN_START]    : キャンペーン開始日（例：2026年12月1日。公開日に合わせる）
-      [CAMPAIGN_END]      : キャンペーン終了日（例：2027年5月31日。開始から半年、開始時に確定する）
     公開前に決めること・確かめること（2026-11-22 時点）：
       支払い方法の詳細（カードブランド・QR決済の種類）／
-      通常価格が実際に売れる価格であることの確認（二重価格表示。専門家のチェックを推奨）／
       キャンセル料（前日・当日の定額。消費者契約法9条。専門家のチェック）／写真・説明文の TODO（grep "TODO"）
     ======================================================================
   -->
@@ -80,11 +77,11 @@
 
       <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
         <ul class="nav-main">
-          <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+          <li><a href="/mieru-osouji/service/">料金プラン</a></li>
           <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
         </ul>
         <ul class="nav-sub">
-          <li><a href="/mieru-osouji/#price">料金プラン</a></li>
+          <li><a href="/mieru-osouji/#price">サービス</a></li>
           <li><a href="/mieru-osouji/#cases">作業事例</a></li>
           <li><a href="/mieru-osouji/#faq">よくある質問</a></li>
           <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
@@ -106,8 +103,7 @@
   <main class="price-page">
     <!-- サービスと料金（設計図 ブロック3 料金早見表のかわり）。
          家の図（屋根＋煙突つき）の中に、頼める場所をタイルで並べて、ひとめで分かるようにする。
-         タイルの金額は最低額。上段がキャンペーン価格（大）、下段が通常価格（取り消し線）。
-         空室清掃はキャンペーンがないので1段だけ（洗濯機は2026-11-21からキャンペーン対象）。
+         タイルの金額は最低額。2026-12-25 にキャンペーンをやめ、通常価格の1段だけにした。
          単位・くわしい料金・条件は各サービスの詳細ページで案内する -->
     <section class="section section-green" id="list" data-ga-section="price_list">
       <div class="container">
@@ -116,23 +112,14 @@
         </nav>
         <p class="section-eyebrow fade-in">SERVICE</p>
         <h1 class="section-title wipe">サービス一覧</h1>
-        <!-- TODO キャンペーン：名前と終了日が決まったら [CAMPAIGN_END] を差し替える。
-             通常価格が実際に売れる価格であることを、公開前に確認する（二重価格表示。専門家のチェックを推奨） -->
-        <div class="campaign-banner fade-in">
-          <span class="bubble" style="--x: 3%; --y: 16%; --s: 30px; --d: 0s;" aria-hidden="true"></span>
-          <span class="bubble bubble-dot" style="--x: 12%; --y: 66%; --s: 12px; --d: -2.5s;" aria-hidden="true"></span>
-          <span class="bubble bubble-dot" style="--x: 86%; --y: 18%; --s: 11px; --d: -4s;" aria-hidden="true"></span>
-          <span class="bubble" style="--x: 92%; --y: 56%; --s: 24px; --d: -1.5s;" aria-hidden="true"></span>
-          <p class="cb-title"><span class="nw">期間限定！</span><span class="nw">お得なキャンペーン実施中！</span></p>
-          <p class="cb-sub">LINE・お電話からご予約いただくとお得です！</p>
-        </div>
-        <!-- LINE予約の500円OFFクーポン（キャンペーンと併用可。2026-11-22 ユーザー決定）。
+        <!-- 料金（2026-12-25 ユーザー決定でキャンペーンをやめ、キャンペーン価格を通常価格にした。前の価格とバナーは git の 6ae90e6） -->
+        <!-- LINE予約の500円OFFクーポン（2026-11-22 ユーザー決定。キャンペーンをやめたあとも続ける）。
              からし色の面には大きい文字だけを置く。LINEのお友だちなら何回でも・全サービス対象・最低金額なし（2026-11-22 ユーザー決定） -->
         <div class="coupon-card fade-in">
           <p class="coupon-stub"><span class="coupon-stub-top">LINE予約で</span><span class="coupon-stub-num">500<small>円</small></span><span class="coupon-stub-bottom">OFF</span></p>
           <div class="coupon-body">
             <p class="coupon-title">LINEからのご予約で、500円OFFクーポンをお使いいただけます</p>
-            <p class="coupon-text">※LINE友達限定で、すべてのサービスで何度でもご利用いただけます。<br>※他キャンペーンと併用可</p>
+            <p class="coupon-text">※LINE友達限定で、すべてのサービスで何度でもご利用いただけます。</p>
             <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small coupon-btn">LINEで予約する</a>
           </div>
         </div>
@@ -142,16 +129,16 @@
             <svg class="house-roof" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><rect x="72" y="1" width="7" height="10"/><polygon points="0,18 50,2 100,18"/></svg>
             <div class="house-body">
               <ul class="house-tiles">
-              <li><a href="/mieru-osouji/service/aircon/"><svg aria-hidden="true"><use href="#i-aircon"/></svg><span class="ht-name">エアコン</span><span class="ht-camp">8,000円〜</span><span class="ht-normal"><s>10,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/kitchen/"><svg aria-hidden="true"><use href="#i-kitchen"/></svg><span class="ht-name">キッチン</span><span class="ht-camp">13,500円〜</span><span class="ht-normal"><s>16,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/range-hood/"><svg aria-hidden="true"><use href="#i-hood"/></svg><span class="ht-name">レンジフード</span><span class="ht-camp">9,000円〜</span><span class="ht-normal"><s>11,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/bathroom/"><svg aria-hidden="true"><use href="#i-bath"/></svg><span class="ht-name">浴室</span><span class="ht-camp">14,000円</span><span class="ht-normal"><s>16,000円</s></span></a></li>
-              <li><a href="/mieru-osouji/service/washbasin/"><svg aria-hidden="true"><use href="#i-sink"/></svg><span class="ht-name">洗面台</span><span class="ht-camp">7,000円</span><span class="ht-normal"><s>8,000円</s></span></a></li>
-              <li><a href="/mieru-osouji/service/toilet/"><svg aria-hidden="true"><use href="#i-toilet"/></svg><span class="ht-name">トイレ</span><span class="ht-camp">7,000円</span><span class="ht-normal"><s>9,000円</s></span></a></li>
-              <li><a href="/mieru-osouji/service/washing-machine/"><svg aria-hidden="true"><use href="#i-washer"/></svg><span class="ht-name">洗濯機</span><span class="ht-camp">10,000円〜</span><span class="ht-normal"><s>13,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/floor/"><svg aria-hidden="true"><use href="#i-floor"/></svg><span class="ht-name">フロア</span><span class="ht-camp">8,000円〜</span><span class="ht-normal"><s>10,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/window/"><svg aria-hidden="true"><use href="#i-window"/></svg><span class="ht-name">窓・サッシ</span><span class="ht-camp">4,000円〜</span><span class="ht-normal"><s>5,000円〜</s></span></a></li>
-              <li><a href="/mieru-osouji/service/balcony/"><svg aria-hidden="true"><use href="#i-balcony"/></svg><span class="ht-name">ベランダ・バルコニー</span><span class="ht-camp">10,000円〜</span><span class="ht-normal"><s>12,000円〜</s></span></a></li>
+              <li><a href="/mieru-osouji/service/aircon/"><svg aria-hidden="true"><use href="#i-aircon"/></svg><span class="ht-name">エアコン</span><span class="ht-camp">8,000円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/kitchen/"><svg aria-hidden="true"><use href="#i-kitchen"/></svg><span class="ht-name">キッチン</span><span class="ht-camp">13,500円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/range-hood/"><svg aria-hidden="true"><use href="#i-hood"/></svg><span class="ht-name">レンジフード</span><span class="ht-camp">12,000円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/bathroom/"><svg aria-hidden="true"><use href="#i-bath"/></svg><span class="ht-name">浴室</span><span class="ht-camp">14,000円</span></a></li>
+              <li><a href="/mieru-osouji/service/washbasin/"><svg aria-hidden="true"><use href="#i-sink"/></svg><span class="ht-name">洗面台</span><span class="ht-camp">7,000円</span></a></li>
+              <li><a href="/mieru-osouji/service/toilet/"><svg aria-hidden="true"><use href="#i-toilet"/></svg><span class="ht-name">トイレ</span><span class="ht-camp">7,000円</span></a></li>
+              <li><a href="/mieru-osouji/service/washing-machine/"><svg aria-hidden="true"><use href="#i-washer"/></svg><span class="ht-name">洗濯機</span><span class="ht-camp">10,000円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/floor/"><svg aria-hidden="true"><use href="#i-floor"/></svg><span class="ht-name">フロア</span><span class="ht-camp">8,000円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/window/"><svg aria-hidden="true"><use href="#i-window"/></svg><span class="ht-name">窓・サッシ</span><span class="ht-camp">4,000円〜</span></a></li>
+              <li><a href="/mieru-osouji/service/balcony/"><svg aria-hidden="true"><use href="#i-balcony"/></svg><span class="ht-name">ベランダ・バルコニー</span><span class="ht-camp">10,000円〜</span></a></li>
               </ul>
             </div>
           </div>
@@ -172,56 +159,49 @@
           <li class="calc-item rise">
             <h3>エアコン（お掃除機能なし）1台</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><strong>8,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd>10,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><strong>8,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>エアコン（お掃除機能なし）2台</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">8,000＋7,000＝</span><strong>15,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">10,000＋9,000＝</span>19,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">8,000＋7,000＝</span><strong>15,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>エアコン（お掃除機能なし）1台＋室外機洗浄</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">8,000＋4,000＝</span><strong>12,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">10,000＋4,000＝</span>14,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">8,000＋4,000＝</span><strong>12,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>エアコン（お掃除機能なし）1台＋全オプション</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">8,000＋4,000＋2,500＋1,500＋1,000＝</span><strong>17,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">10,000＋4,000＋2,500＋1,500＋1,000＝</span>19,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">8,000＋4,000＋2,500＋1,500＋1,000＝</span><strong>17,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>トイレ＋洗面台＋浴室</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">7,000＋7,000＋14,000＝</span><strong>28,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">9,000＋8,000＋16,000＝</span>33,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">7,000＋7,000＋14,000＝</span><strong>28,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>キッチン基本パック＋レンジフード</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">13,500＋12,000＝</span><strong>25,500円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">16,000＋14,000＝</span>30,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">13,500＋12,000＝</span><strong>25,500円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>腰高窓2か所</h3>
             <dl>
-              <div class="calc-row calc-camp"><dt>キャンペーン価格</dt><dd><span class="calc-formula">7,000＋6,000＝</span><strong>13,000円</strong></dd></div>
-              <div class="calc-row"><dt>通常価格</dt><dd><span class="calc-formula">8,000＋7,000＝</span>15,000円</dd></div>
+              <div class="calc-row calc-camp"><dt>合計</dt><dd><span class="calc-formula">7,000＋6,000＝</span><strong>13,000円</strong></dd></div>
             </dl>
           </li>
           <li class="calc-item rise">
             <h3>空室清掃（1LDK・40㎡以内）</h3>
             <dl>
-              <div class="calc-row"><dt>料金</dt><dd><strong>35,000円</strong><small>（キャンペーン対象外）</small></dd></div>
+              <div class="calc-row"><dt>料金</dt><dd><strong>35,000円</strong></dd></div>
             </dl>
           </li>
           </ul>

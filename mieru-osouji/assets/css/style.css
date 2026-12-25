@@ -1366,7 +1366,7 @@ html.js .price-carousel-btn {
 .combo-camp {
   margin-top: 6px;
   font-weight: 700;
-  color: var(--color-sale);
+  color: var(--color-accent-dark);
 }
 
 .combo-camp .combo-label {

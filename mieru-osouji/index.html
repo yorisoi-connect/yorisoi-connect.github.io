@@ -66,7 +66,7 @@
   <!-- 丸ゴシック（ヒーロー見出しと「4つのみえる」「作業の流れ」の番号用）。text= で使う文字だけ読み込んで軽くしている。
        見出しの文言を変えたら、ここの text= も同じ文字にそろえること（ない文字だけ別の書体になる） -->
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。style.css を変えたら日付などに書き換える -->
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261216h">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261225a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -91,11 +91,11 @@
       <!-- PCではメニューを2段（上：サービス、下：ページ内の案内）、LINE・電話はその右に1段で置く -->
       <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
         <ul class="nav-main">
-          <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+          <li><a href="/mieru-osouji/service/">料金プラン</a></li>
           <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
         </ul>
         <ul class="nav-sub">
-          <li><a href="#price">料金プラン</a></li>
+          <li><a href="#price">サービス</a></li>
           <li><a href="#cases">作業事例</a></li>
           <li><a href="#faq">よくある質問</a></li>
           <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
@@ -175,134 +175,102 @@
       <div class="container">
         <p class="section-eyebrow fade-in">SERVICE</p>
         <h2 class="section-title wipe">サービス</h2>
-        <!-- キャンペーンのポップと、LINE予約の500円OFFチケット（2026-12-16）。
-             画面に入ると左右のクラッカーが鳴って紙吹雪が飛び、ポップ→出張料無料→最大23%OFF→チケットの順に出る（assets/js/cracker.js。1回だけ）。
-             キャンペーンが終わったら .camp-pop を消し、「さらに！」「さらにさらに！」を直す -->
-        <div class="camp-pop" data-cracker>
-          <svg class="camp-cracker camp-cracker-left" viewBox="0 0 80 120" aria-hidden="true" focusable="false">
-            <path d="M40 104q-9 7 0 14" fill="none" stroke="#224868" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M12 24 40 106 68 24z" fill="#3A86B8"/>
-            <path d="M17.5 40 62.5 40 57 56 23 56zM28.5 72 51.5 72 46 88 34 88z" fill="#fff" opacity=".85"/>
-            <ellipse data-cracker-mouth cx="40" cy="24" rx="28" ry="9" fill="#224868"/>
-          </svg>
-          <p class="camp-pop-sign">
-            <svg class="camp-pop-burst" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="300,1 321,27 341,7 362,27 383,2 402,29 424,10 443,32 467,9 483,38 507,23 521,48 551,34 552,67 579,77 561,100 585,125 552,133 548,161 521,152 509,183 483,162 466,185 443,168 425,196 402,171 383,192 361,173 341,199 320,173 299,193 279,173 259,199 238,173 217,192 198,171 175,196 157,168 134,185 117,162 91,183 79,152 52,161 48,133 15,125 39,100 21,77 48,67 49,34 79,48 93,23 117,38 133,9 157,32 176,10 198,29 217,2 239,27 259,7 280,27"/></svg>
-            <span class="camp-pop-text"><span class="camp-pop-small">お得な</span><span class="camp-pop-main">キャンペーン</span><span class="camp-pop-now">実施中！</span></span>
-          </p>
-          <svg class="camp-cracker camp-cracker-right" viewBox="0 0 80 120" aria-hidden="true" focusable="false">
-            <path d="M40 104q-9 7 0 14" fill="none" stroke="#224868" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M12 24 40 106 68 24z" fill="#E58A6B"/>
-            <path d="M17.5 40 62.5 40 57 56 23 56zM28.5 72 51.5 72 46 88 34 88z" fill="#fff" opacity=".85"/>
-            <ellipse data-cracker-mouth cx="40" cy="24" rx="28" ry="9" fill="#224868"/>
-          </svg>
-        </div>
-        <p class="camp-free" data-cracker-step><span>出張料無料！</span></p>
-        <!-- 最大の割引率は、料金カードのいちばん大きい割引（洗濯機 13,000円→10,000円＝23.07…%。切り捨て）。
-             料金を変えたら、ここも計算し直す（2026-12-16） -->
-        <p class="camp-max" data-cracker-step><span class="camp-max-lead">さらに！特別価格で</span><span class="camp-max-off">最大<b>23</b>%OFF！</span></p>
-        <!-- LINE予約の500円OFFクーポン（キャンペーンと併用可。2026-11-22 ユーザー決定）。
+        <!-- キャンペーンのポップ・「最大23%OFF」・紙吹雪（assets/js/cracker.js）は 2026-12-25 に外した。
+             またキャンペーンをするときは git の 6ae90e6 から戻す（CSS と cracker.js は残してある） -->
+        <p class="camp-free fade-in"><span>出張料無料！</span></p>
+        <!-- LINE予約の500円OFFクーポン（2026-11-22 ユーザー決定。キャンペーンをやめたあとも続ける）。
              LINEのお友だちなら何回でも・全サービス対象・最低金額なし（2026-11-22 ユーザー決定） -->
-        <div class="coupon-card coupon-card-big" data-cracker-step>
-          <p class="coupon-stub"><span class="coupon-more">さらに<br>さらに！</span></p>
+        <div class="coupon-card coupon-card-big fade-in">
+          <p class="coupon-stub"><span class="coupon-more">LINE<br>限定！</span></p>
           <div class="coupon-body">
-            <p class="coupon-big"><span class="coupon-big-line"><span>LINE予約で</span><span>割引価格から</span></span><span class="coupon-big-off"><span class="coupon-big-num">500</span>円OFF!!</span></p>
-            <p class="coupon-text">※LINE友達限定で、すべてのサービスで何度でもご利用いただけます。<br>※他キャンペーンと併用可</p>
+            <p class="coupon-big"><span class="coupon-big-line"><span>LINE予約で</span><span>表示価格から</span></span><span class="coupon-big-off"><span class="coupon-big-num">500</span>円OFF!!</span></p>
+            <p class="coupon-text">※LINE友達限定で、すべてのサービスで何度でもご利用いただけます。</p>
             <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small coupon-btn">LINEで予約する</a>
           </div>
         </div>
         <!-- 料金カードのカルーセル（サービス一覧ページと同じ種類を並べる）。
              画面幅に応じて一度に見える枚数が変わる（スマホ1枚＋次のカードを少し見せる／タブレット2枚／PC3〜4枚）。
              左右ボタンは assets/js/price-carousel.js。JSがなくても横スクロール（スワイプ）で見られる。
-             カードの金額は最低額。通常価格（打ち消し線）→キャンペーン価格（大きく）の順で、写真の札は2つの差額。緑の「LINE予約で」は、さらに500円引いた額（2026-12-16）。料金を変えたら /mieru-osouji/service/ 以下もそろえる。
+             カードの金額は最低額（青が通常価格）。緑の「LINE予約で」は、さらに500円引いた額（2026-12-16）。料金を変えたら /mieru-osouji/service/ 以下もそろえる。
              「詳しく見る」のリンク先は各サービスの詳細ページ（一覧は /mieru-osouji/service/）
              写真は assets/images/photos/（2026-12-09 全カード配置済み）
              （名前は見出しで伝わるので alt は空。写真は画面幅に応じて 10:9・3:2・6:5 のどれかに切り抜いて表示される） -->
         <div class="price-carousel fade-in" data-carousel>
           <ul class="price-track" data-carousel-track tabindex="0" aria-label="サービスごとの料金">
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/aircon-5714-finished.webp" alt="" width="1600" height="1200" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/aircon-5714-finished.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>エアコン</h3>
-              <p class="price-card-normal">通常価格 <s>10,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">7,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/aircon/" aria-label="エアコンの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/stove-5799-after.webp" alt="" width="1600" height="1200" loading="lazy"><span class="price-card-off"><b>2,500</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/stove-5799-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>キッチン</h3>
-              <p class="price-card-normal">通常価格 <s>16,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">13,500</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">13,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">13,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/kitchen/" aria-label="キッチンの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/range-hood-5584-fan-after.webp" alt="" width="1200" height="1600" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/range-hood-5584-fan-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>レンジフード</h3>
-              <p class="price-card-normal">通常価格 <s>11,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">9,000</span>円〜<span class="price-card-tax">（税込）</span></p>
-              <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">8,500</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">12,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">11,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/range-hood/" aria-label="レンジフードの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/bath-5877-faucet-after.webp" alt="" width="1600" height="1200" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/bath-5877-faucet-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>浴室</h3>
-              <p class="price-card-normal">通常価格 <s>16,000円</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">14,000</span>円<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">14,000</span>円<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">13,500</span>円<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/bathroom/" aria-label="浴室の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washbasin-5791-after.webp" alt="" width="1200" height="1600" loading="lazy"><span class="price-card-off"><b>1,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washbasin-5791-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>洗面台</h3>
-              <p class="price-card-normal">通常価格 <s>8,000円</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">7,000</span>円<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">7,000</span>円<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">6,500</span>円<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/washbasin/" aria-label="洗面台の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/toilet-5803-after.webp" alt="" width="1600" height="1200" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/toilet-5803-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>トイレ</h3>
-              <p class="price-card-normal">通常価格 <s>9,000円</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">7,000</span>円<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">7,000</span>円<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">6,500</span>円<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/toilet/" aria-label="トイレの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washing-machine-5949.webp" alt="" width="1200" height="1600" loading="lazy"><span class="price-card-off"><b>3,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washing-machine-5949.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>洗濯機</h3>
-              <p class="price-card-normal">通常価格 <s>13,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">9,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/washing-machine/" aria-label="洗濯機の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/floor-5800-after.webp" alt="" width="1200" height="1600" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/floor-5800-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>フロア</h3>
-              <p class="price-card-normal">通常価格 <s>10,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">7,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/floor/" aria-label="フロアの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/window-5673-frame.webp" alt="" width="1200" height="1600" loading="lazy"><span class="price-card-off"><b>1,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/window-5673-frame.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>窓・サッシ</h3>
-              <p class="price-card-normal">通常価格 <s>5,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">4,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">4,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">3,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/window/" aria-label="窓・サッシの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/balcony-5891-after.webp" alt="" width="1600" height="1200" loading="lazy"><span class="price-card-off"><b>2,000</b>円おトク</span></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/balcony-5891-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>ベランダ・バルコニー</h3>
-              <p class="price-card-normal">通常価格 <s>12,000円〜</s></p>
-              <p class="price-card-price price-card-price-camp"><span class="price-card-label">キャンペーン価格</span><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">9,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/balcony/" aria-label="ベランダ・バルコニーの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
               <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/kitchen-5794-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>空室清掃<small>20㎡〜（1R・1K目安）</small></h3>
-              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-num">25,000</span>円〜<span class="price-card-tax">（税込）</span></p>
+              <p class="price-card-price price-card-price-camp price-card-price-plain"><span class="price-card-label">通常価格</span><span class="price-card-num">25,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <p class="price-card-price price-card-price-camp price-card-price-line"><span class="price-card-label">LINE予約で</span><span class="price-card-num">24,500</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/vacant-room/" aria-label="空室清掃の料金を詳しく見る">詳しく見る</a>
             </li>
@@ -329,28 +297,23 @@
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-aircon-bath" aria-labelledby="combo-tab-aircon-bath">
               <p class="combo-name">エアコン（お掃除機能なし）1台＋浴室</p>
-              <p class="combo-normal"><span class="combo-label">通常価格</span><span class="combo-formula">10,000＋16,000＝</span><s>26,000円</s></p>
-              <p class="combo-camp"><span class="combo-label">キャンペーン価格</span><span class="combo-formula">8,000＋14,000＝</span><strong class="combo-num">22,000</strong>円<span class="combo-off">4,000円おトク</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋14,000＝</span><strong class="combo-num">22,000</strong>円</p>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-aircon-2" aria-labelledby="combo-tab-aircon-2">
               <p class="combo-name">エアコン（お掃除機能なし）2台</p>
-              <p class="combo-normal"><span class="combo-label">通常価格</span><span class="combo-formula">10,000＋9,000＝</span><s>19,000円</s></p>
-              <p class="combo-camp"><span class="combo-label">キャンペーン価格</span><span class="combo-formula">8,000＋7,000＝</span><strong class="combo-num">15,000</strong>円<span class="combo-off">4,000円おトク</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋7,000＝</span><strong class="combo-num">15,000</strong>円</p>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-kitchen-hood" aria-labelledby="combo-tab-kitchen-hood">
               <p class="combo-name">キッチン基本パック＋レンジフード</p>
-              <p class="combo-normal"><span class="combo-label">通常価格</span><span class="combo-formula">16,000＋14,000＝</span><s>30,000円</s></p>
-              <p class="combo-camp"><span class="combo-label">キャンペーン価格</span><span class="combo-formula">13,500＋12,000＝</span><strong class="combo-num">25,500</strong>円<span class="combo-off">4,500円おトク</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">13,500＋12,000＝</span><strong class="combo-num">25,500</strong>円</p>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-water" aria-labelledby="combo-tab-water">
               <p class="combo-name">トイレ＋洗面台＋浴室</p>
-              <p class="combo-normal"><span class="combo-label">通常価格</span><span class="combo-formula">9,000＋8,000＋16,000＝</span><s>33,000円</s></p>
-              <p class="combo-camp"><span class="combo-label">キャンペーン価格</span><span class="combo-formula">7,000＋7,000＋14,000＝</span><strong class="combo-num">28,000</strong>円<span class="combo-off">5,000円おトク</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">7,000＋7,000＋14,000＝</span><strong class="combo-num">28,000</strong>円</p>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-aircon-outdoor" aria-labelledby="combo-tab-aircon-outdoor">
               <p class="combo-name">エアコン（お掃除機能なし）1台＋室外機洗浄</p>
-              <p class="combo-normal"><span class="combo-label">通常価格</span><span class="combo-formula">10,000＋4,000＝</span><s>14,000円</s></p>
-              <p class="combo-camp"><span class="combo-label">キャンペーン価格</span><span class="combo-formula">8,000＋4,000＝</span><strong class="combo-num">12,000</strong>円<span class="combo-off">2,000円おトク</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋4,000＝</span><strong class="combo-num">12,000</strong>円</p>
             </div>
             <p class="combo-note">※税込価格です。駐車場の実費は含みません。<br>※LINEからのご予約なら、ここからさらに500円OFFになります。</p>
           </div>
@@ -754,7 +717,6 @@
   <script src="/mieru-osouji/assets/js/header.js?v=20261119" defer></script>
   <script src="/mieru-osouji/assets/js/hero.js" defer></script>
   <script src="/mieru-osouji/assets/js/price-carousel.js" defer></script>
-  <script src="/mieru-osouji/assets/js/cracker.js?v=20261216f" defer></script>
   <script src="/mieru-osouji/assets/js/combo.js" defer></script>
   <script src="/mieru-osouji/assets/js/bubbles.js?v=20261105b" defer></script>
   <script src="/mieru-osouji/assets/js/motion.js?v=20261123a" defer></script>
