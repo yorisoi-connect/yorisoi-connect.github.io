@@ -1,0 +1,50 @@
+/* 対応地域ページ（/mieru-osouji/area/）だけで使う */
+.area-map-section { padding-top: 40px; }
+.area-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0 0 16px; padding: 0; list-style: none; font-weight: 700; font-size: 0.9375rem; }
+.area-legend li { display: flex; align-items: center; gap: 8px; }
+.area-legend li::before { content: ""; width: 22px; height: 22px; border-radius: 6px; background: #E3E6E8; border: 1px solid rgba(34, 72, 104, 0.18); }
+.area-legend .is-in::before { background: #5F9CC6; }
+.area-legend .is-part::before { background: #C3DBED; }
+
+.area-map-wrap { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: #F7FBFE; box-shadow: var(--shadow-card); }
+.area-map { display: block; width: 100%; height: auto; }
+.area-map path { stroke-linejoin: round; }
+.am-other { fill: #F0F1F1; }
+.am-out path { fill: #E3E6E8; stroke: #fff; stroke-width: 1.5; }
+.am-part path { fill: #C3DBED; stroke: #fff; stroke-width: 1.5; }
+.am-in path { fill: #5F9CC6; stroke: #fff; stroke-width: 1.5; }
+.am-in path, .am-part path, .am-out path { cursor: pointer; }
+.area-map path.is-picked { fill: var(--color-primary); }
+.am-pref { fill: none; stroke: var(--color-deep); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.am-circle { fill: none; stroke: var(--color-deep); stroke-width: 3; stroke-dasharray: 10 9; opacity: 0.7; pointer-events: none; }
+.am-labels, .am-home { pointer-events: none; }
+.am-labels text, .am-home text { fill: var(--color-deep); stroke: #fff; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; font-size: 21px; font-weight: 700; text-anchor: middle; }
+.am-labels .lb-23 { font-size: 27px; }
+.am-home path { fill: var(--color-primary); stroke: var(--color-deep); stroke-width: 3; }
+.am-home circle { fill: var(--color-deep); }
+.am-home text { font-size: 25px; }
+
+.area-pick { margin: 14px 0 0; text-align: center; font-weight: 700; color: var(--color-deep); }
+.area-source { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.7; color: var(--color-text-light); }
+
+.area-list { display: grid; gap: 16px; }
+.area-pref { padding: 22px 26px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: #fff; }
+.area-pref h3 { margin: 0 0 12px; font-size: 1.25rem; color: var(--color-deep); }
+.area-pref dl { margin: 0; }
+.area-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; align-items: start; }
+.area-row + .area-row { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border); }
+.area-row dt { padding: 4px 8px; border-radius: 6px; font-size: 0.875rem; font-weight: 700; text-align: center; color: var(--color-deep); background: #C3DBED; }
+.area-row dt.is-in { color: #fff; background: var(--color-accent-dark); }
+.area-row dd { margin: 0; line-height: 1.9; }
+.area-row dd span { display: inline-block; }
+.area-note { margin-top: 24px; }
+.area-note p + p { margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .area-legend { gap: 6px 14px; font-size: 0.8125rem; }
+  .am-labels .lb-s { display: none; }
+  .am-labels text, .am-labels .lb-23, .am-home text { font-size: 36px; stroke-width: 8px; }
+  .area-pref { padding: 18px; }
+  .area-row { grid-template-columns: 1fr; gap: 8px; }
+  .area-row dt { justify-self: start; padding: 3px 12px; }
+}
