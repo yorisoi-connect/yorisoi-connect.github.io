@@ -66,7 +66,7 @@
   <!-- 丸ゴシック（ヒーロー見出しと「4つのみえる」「作業の流れ」の番号用）。text= で使う文字だけ読み込んで軽くしている。
        見出しの文言を変えたら、ここの text= も同じ文字にそろえること（ない文字だけ別の書体になる） -->
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。style.css を変えたら日付などに書き換える -->
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261225a">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261225b">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -284,38 +284,49 @@
         </div>
         <!-- 料金の組み合わせ例（2026-12-15。もとは「サービス一覧を見る」ボタンがあった場所）。
              ボタンを押すと、その組み合わせの料金がボタンの下に出る（assets/js/combo.js）。JSがないときは全部の例が縦に並ぶ。
-             TODO ボタン（組み合わせ）の種類はあとで精査する。金額は /mieru-osouji/service/ の「料金の計算例」とそろえる -->
+             2026-12-25 に6つへ入れ替え（ユーザー決定）。ボタンは短い名前、中身は .combo-name に書く。緑の行は合計から500円引いた額。金額は /mieru-osouji/service/ の「料金の計算例」とそろえる -->
         <details class="combo-fold fade-in" id="combo">
           <summary>料金の組み合わせ例を見る</summary>
           <div class="combo-body" data-combo>
             <div class="combo-tabs" role="tablist" aria-label="組み合わせを選ぶ">
-              <button type="button" class="combo-tab" role="tab" id="combo-tab-aircon-bath" aria-controls="combo-aircon-bath" aria-selected="true">エアコン＋浴室</button>
-              <button type="button" class="combo-tab" role="tab" id="combo-tab-aircon-2" aria-controls="combo-aircon-2" aria-selected="false" tabindex="-1">エアコン2台</button>
-              <button type="button" class="combo-tab" role="tab" id="combo-tab-kitchen-hood" aria-controls="combo-kitchen-hood" aria-selected="false" tabindex="-1">キッチン＋レンジフード</button>
-              <button type="button" class="combo-tab" role="tab" id="combo-tab-water" aria-controls="combo-water" aria-selected="false" tabindex="-1">トイレ＋洗面台＋浴室</button>
-              <button type="button" class="combo-tab" role="tab" id="combo-tab-aircon-outdoor" aria-controls="combo-aircon-outdoor" aria-selected="false" tabindex="-1">エアコン＋室外機</button>
-            </div>
-            <div class="combo-panel" role="tabpanel" id="combo-aircon-bath" aria-labelledby="combo-tab-aircon-bath">
-              <p class="combo-name">エアコン（お掃除機能なし）1台＋浴室</p>
-              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋14,000＝</span><strong class="combo-num">22,000</strong>円</p>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-aircon-2" aria-controls="combo-aircon-2" aria-selected="true">エアコン2台</button>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-kitchen" aria-controls="combo-kitchen" aria-selected="false" tabindex="-1">キッチンまわり</button>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-water" aria-controls="combo-water" aria-selected="false" tabindex="-1">水まわり3点</button>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-mold" aria-controls="combo-mold" aria-selected="false" tabindex="-1">カビ・ニオイ対策</button>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-outside" aria-controls="combo-outside" aria-selected="false" tabindex="-1">窓とベランダ</button>
+              <button type="button" class="combo-tab" role="tab" id="combo-tab-all" aria-controls="combo-all" aria-selected="false" tabindex="-1">大掃除まるごと</button>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-aircon-2" aria-labelledby="combo-tab-aircon-2">
               <p class="combo-name">エアコン（お掃除機能なし）2台</p>
               <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋7,000＝</span><strong class="combo-num">15,000</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">14,500</strong>円</p>
             </div>
-            <div class="combo-panel" role="tabpanel" id="combo-kitchen-hood" aria-labelledby="combo-tab-kitchen-hood">
+            <div class="combo-panel" role="tabpanel" id="combo-kitchen" aria-labelledby="combo-tab-kitchen">
               <p class="combo-name">キッチン基本パック＋レンジフード</p>
               <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">13,500＋12,000＝</span><strong class="combo-num">25,500</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">25,000</strong>円</p>
             </div>
             <div class="combo-panel" role="tabpanel" id="combo-water" aria-labelledby="combo-tab-water">
-              <p class="combo-name">トイレ＋洗面台＋浴室</p>
-              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">7,000＋7,000＋14,000＝</span><strong class="combo-num">28,000</strong>円</p>
+              <p class="combo-name">浴室＋トイレ＋洗面台</p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">14,000＋7,000＋7,000＝</span><strong class="combo-num">28,000</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">27,500</strong>円</p>
             </div>
-            <div class="combo-panel" role="tabpanel" id="combo-aircon-outdoor" aria-labelledby="combo-tab-aircon-outdoor">
-              <p class="combo-name">エアコン（お掃除機能なし）1台＋室外機洗浄</p>
-              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋4,000＝</span><strong class="combo-num">12,000</strong>円</p>
+            <div class="combo-panel" role="tabpanel" id="combo-mold" aria-labelledby="combo-tab-mold">
+              <p class="combo-name">エアコン（お掃除機能なし）1台＋洗濯機</p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋10,000＝</span><strong class="combo-num">18,000</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">17,500</strong>円</p>
             </div>
-            <p class="combo-note">※税込価格です。駐車場の実費は含みません。<br>※LINEからのご予約なら、ここからさらに500円OFFになります。</p>
+            <div class="combo-panel" role="tabpanel" id="combo-outside" aria-labelledby="combo-tab-outside">
+              <p class="combo-name">掃き出し窓1か所＋ベランダ（〜10㎡）</p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">8,000＋10,000＝</span><strong class="combo-num">18,000</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">17,500</strong>円</p>
+            </div>
+            <div class="combo-panel" role="tabpanel" id="combo-all" aria-labelledby="combo-tab-all">
+              <p class="combo-name">キッチン基本パック＋レンジフード＋<span class="nw">浴室＋トイレ＋洗面台</span></p>
+              <p class="combo-camp"><span class="combo-label">合計</span><span class="combo-formula">13,500＋12,000＋14,000＋7,000＋7,000＝</span><strong class="combo-num">53,500</strong>円</p>
+              <p class="combo-camp combo-line"><span class="combo-label">LINE予約で</span><strong class="combo-num">53,000</strong>円</p>
+            </div>
+            <p class="combo-note">※駐車場の実費は含みません。<br>※「LINE予約で」は、500円OFFクーポンを使った金額です。</p>
           </div>
         </details>
         <!-- 料金の注釈（2026-12-16 見出しの下の説明文から移した）。

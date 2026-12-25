@@ -1373,6 +1373,11 @@ html.js .price-carousel-btn {
   color: inherit;
 }
 
+/* LINE予約の500円OFFを引いた合計（料金カードの緑と同じ色） */
+.combo-line {
+  color: #2A7A4B;
+}
+
 .combo-off {
   display: inline-block;
   margin-left: 10px;
